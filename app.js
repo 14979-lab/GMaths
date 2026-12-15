@@ -389,28 +389,15 @@ $("next").onclick = () => {
   }
 };
 
-function finish() {
-  $("roundbar").style.width = "100%";
-  $("right").textContent = hit + "/10";
-  $("earned").textContent = earned;
-  $("loot").textContent = loot;
-
-  $("result-title").textContent =
-    hit >= 8 ? "Maths champion!" :
-    hit >= 5 ? "Great progress!" :
-    "Keep going!";
-
-  $("result-sub").textContent =
-    `You completed ${modes[mode][1]} for Class ${data.cls}.`;
-
-  $("result-message").textContent =
-    hit === 10
-      ? "Perfect run! You're on fire."
-      : hit >= 7
-      ? "Excellent effort. Review tricky explanations and keep levelling up."
-      : "Every attempt teaches you something. Try another round and build your skills.";
-
-  screen("result");
+function finish(){
+ $("roundbar").style.width="100%";
+ $("right").textContent=hit+"/10";
+ $("earned").textContent=earned;
+ $("loot").textContent=loot;
+ $("result-title").textContent=hit>=8?"Maths champion!":hit>=5?"Great progress!":"Keep going!";
+ $("result-sub").textContent=`You completed ${modes[mode][1]} for Class ${data.cls}.`;
+ $("result-message").textContent=hit===10?"Perfect run! You're on fire.":hit>=7?"Excellent effort. Review tricky explanations and keep levelling up.":"Every attempt teaches you something. Try another round and build your skills.";
+ screen("result");
 }
 
 $("back").onclick = () => screen("home");
